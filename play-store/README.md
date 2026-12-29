@@ -60,3 +60,29 @@ e ripetere la cattura.
 `icon/icon-512.png` (512×512, PNG a 32 bit) è generata da `design/ic_launcher_playstore.svg` con
 `python3 design/build_icon.py`, che aggiorna anche l'icona dell'app. Il Play Console applica da solo gli
 angoli arrotondati: l'immagine è quadrata e piena.
+
+## Immagine di copertina
+
+`feature-graphic/it-IT/` e `feature-graphic/en-US/` contengono `feature-graphic.png` (1024×500, PNG a 24 bit,
+senza trasparenza: il Play Console rifiuta il canale alpha). I sorgenti sono `design/feature_graphic_it.svg` e
+`design/feature_graphic_en.svg` (testo convertito in tracciati se c'è Inkscape, quindi non serve il font).
+Si rigenerano con `python3 design/build_feature_graphic.py` (servono `rsvg-convert` e Pillow); il marchio
+arriva da `build_icon.py`, quindi segue ogni modifica all'icona. Per cambiare slogan o colori si modificano
+`LANGS` e le costanti in cima allo script.
+
+## Immagini promozionali
+
+`promo/it-IT/` e `promo/en-US/`: sette immagini verticali 1080×2160, `.svg` + `.png` (RGB) per ciascuna.
+`00-cover` è la copertina (icona, wordmark, slogan); le altre sei hanno titolo, sottotitolo e uno screenshot
+di `screenshots/<lingua>/phone/` dentro una cornice telefono: `01-home`, `02-notification`, `03-history`,
+`04-edit-day`, `05-statistics`, `06-dark`. Gradienti nei colori dell'icona, tranne `06-dark` (scuro).
+
+Si rigenerano con `python3 design/build_promo.py` (servono `rsvg-convert`, Pillow e i font statici
+`Inter-Black-static.ttf` / `Inter-SemiBold-static.ttf` in `~/Library/Fonts`, usati anche per misurare i titoli
+e ridurli se escono dal canvas). Testi e colori sono in `TEXT` e `SLIDES` in cima allo script.
+
+- Gli SVG **collegano** lo screenshot (`../../screenshots/...`), non lo incorporano: vanno aperti da dentro
+  il repo. Il testo resta testo (font Inter), non tracciati.
+- `rsvg-convert` 2.63 incorpora in silenzio un'immagine trasparente per i PNG catturati dal dispositivo; lo
+  script lo aggira renderizzando una copia temporanea dell'SVG che punta a uno screenshot ripulito da Pillow.
+  Controllare sempre il PNG a occhio dopo una modifica.

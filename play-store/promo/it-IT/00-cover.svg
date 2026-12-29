@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="2160" viewBox="0 0 1080 2160">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF8F5" />
+      <stop offset="0.55" stop-color="#FFDCC4" />
+      <stop offset="1" stop-color="#FEC254" />
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="2160" fill="url(#bg)" />
+  <circle cx="930" cy="120" r="260" fill="#FFFFFF" opacity="0.30" />
+  <circle cx="80" cy="2020" r="340" fill="#FA6101" opacity="0.14" />
+  <g transform="translate(156.00 316.00) scale(1.5)">
+    <circle cx="256.0" cy="256.0" r="152.0" fill="#FFF8F5" />
+    <path id="outer_dark" fill="#FDA506" d="M67.03,93.85A249,249 0 0 0 378.76,472.63L346.91,430.77A197,197 0 0 1 104.02,130.65Z"/>
+    <path id="outer_light" fill="#FEC254" d="M378.76,472.63A249,249 0 1 0 67.03,93.85L104.02,130.65A197,197 0 1 1 346.91,430.77Z"/>
+    <path id="inner_dark" fill="#FA6101" d="M104.02,130.65A197,197 0 0 0 346.91,430.77L318.51,393.45A151,151 0 0 1 136.82,163.28Z"/>
+    <path id="inner_light" fill="#FD831E" d="M346.91,430.77A197,197 0 0 0 414.89,139.54L381.86,172.57A151,151 0 0 1 318.51,393.45ZM372.46,97.11A197,197 0 0 0 104.02,130.65L136.82,163.28A151,151 0 0 1 339.43,130.14Z"/>
+    <path id="hand" fill="none" stroke="#FE6B00" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" d="M256,163L256,258L336,258"/>
+    <path id="arrow" fill="none" stroke="#FC7506" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M340,172L381,131M347,133L381,131L378,165"/>
+  </g>
+  <text x="540" y="1360" text-anchor="middle" font-family="Inter ProPortion Black" font-weight="900" font-size="132" fill="#321300">Work<tspan fill="#FA6101">It</tspan>Out</text>
+  <text x="540" y="1460" text-anchor="middle" font-family="Inter ProPortion SemiBold" font-weight="600" font-size="46" fill="#7A3A00">Sai sempre quando puoi uscire.</text>
+</svg>

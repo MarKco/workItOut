@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="2160" viewBox="0 0 1080 2160">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4A2A14" />
+      <stop offset="0.55" stop-color="#2C1A10" />
+      <stop offset="1" stop-color="#1A120D" />
+    </linearGradient>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="26" />
+    </filter>
+    <clipPath id="screen">
+      <rect x="147" y="476" width="786" height="1604" rx="48" />
+    </clipPath>
+  </defs>
+
+  <rect width="1080" height="2160" fill="url(#bg)" />
+  <circle cx="930" cy="120" r="260" fill="#FD831E" opacity="0.22" />
+  <circle cx="80" cy="2020" r="340" fill="#000000" opacity="0.16" />
+
+  <text id="h" x="72" y="266" font-family="Inter ProPortion Black" font-weight="900" font-size="84" fill="#FFE9DA">Easy on the eyes.</text>
+  <text x="72" y="342" font-family="Inter ProPortion SemiBold" font-weight="600" font-size="42" fill="#FFB783">Light, dark or dynamic theme.</text>
+
+  <ellipse cx="540" cy="2130" rx="360" ry="40" fill="#000000" opacity="0.28" filter="url(#shadow)" />
+  <rect x="131" y="460" width="818" height="1636" rx="64" fill="#1D1410" />
+  <image xlink:href="../../screenshots/en-US/phone/07-home-dark.png" x="147" y="476" width="786" height="1604"
+    preserveAspectRatio="xMidYMid slice" clip-path="url(#screen)" />
+</svg>
