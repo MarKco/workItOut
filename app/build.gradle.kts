@@ -12,8 +12,8 @@ android {
         applicationId = "com.ilsecondodasinistra.workitout"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1010
-        versionName = "4.3.0"
+        versionCode = 1011
+        versionName = "4.4.0"
     }
 
     buildTypes {
