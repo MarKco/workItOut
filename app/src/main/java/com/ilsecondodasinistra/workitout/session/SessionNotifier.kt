@@ -42,7 +42,7 @@ class SessionNotifier(
     /** One update at a time: a refresh that started before an exit must not post the closed day again. */
     private val lock = Mutex()
 
-    suspend fun sync(now: Long = System.currentTimeMillis()) = lock.withLock {
+    suspend fun sync(now: Long = System.currentTimeMillis()): Unit = lock.withLock {
         val session = repository.activeSession.first()
         val enabled = repository.sessionNotification.first()
         val visible = session != null &&
