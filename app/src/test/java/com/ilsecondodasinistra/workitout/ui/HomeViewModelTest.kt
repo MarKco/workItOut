@@ -164,6 +164,50 @@ class HomeViewModelTest {
     }
 
     @Test
+    fun editEnterTimeOfSessionForgottenYesterday_staysOnThatDay() {
+        val vm = viewModel()
+        vm.press(ButtonType.Enter)
+        advance(24 * hour)
+        vm.onTimeEdited(ButtonType.Enter, hour = 8, minute = 30)
+
+        assertEquals(Instant.parse("2026-03-10T08:30:00Z").toEpochMilli(), vm.uiState.value.enterTime)
+    }
+
+    @Test
+    fun startNewPauseTwice_keepsOnePauseAndShowsError() {
+        val vm = viewModel()
+        vm.press(ButtonType.Enter)
+        advance(hour); vm.startNewPause()
+        advance(minute); vm.startNewPause()
+
+        assertEquals(listOf(PausePair(start = nineAm.toEpochMilli() + hour)), vm.uiState.value.pauses)
+        assertEquals(R.string.error_pause_already_started, vm.uiState.value.message?.resId)
+    }
+
+    @Test
+    fun startNewPause_fillsTheEmptyPause() {
+        val vm = viewModel()
+        vm.press(ButtonType.Enter)
+        vm.addPause()
+        advance(hour); vm.startNewPause()
+
+        assertEquals(listOf(PausePair(start = nineAm.toEpochMilli() + hour)), vm.uiState.value.pauses)
+    }
+
+    @Test
+    fun startPauseWhileAnotherRuns_isRejected() {
+        val vm = viewModel()
+        vm.press(ButtonType.Enter)
+        vm.addPause()
+        vm.addPause()
+        advance(hour); vm.startPause(0)
+        advance(minute); vm.startPause(1)
+
+        assertNull(vm.uiState.value.pauses[1].start)
+        assertEquals(R.string.error_pause_already_started, vm.uiState.value.message?.resId)
+    }
+
+    @Test
     fun editPauseEnd_beforeStart_rollsToNextDay() {
         val vm = viewModel()
         vm.press(ButtonType.Enter)

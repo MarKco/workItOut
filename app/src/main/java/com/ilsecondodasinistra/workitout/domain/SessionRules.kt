@@ -11,6 +11,10 @@ object SessionRules {
     /** The pause the user is in (or has opened but not started), if any. */
     fun openPause(pauses: List<PausePair>): PausePair? = pauses.lastOrNull()?.takeIf { it.end == null }
 
+    /** Position of a pause started and not ended, wherever it is in the list. */
+    fun runningPauseIndex(pauses: List<PausePair>): Int? =
+        pauses.indexOfFirst { it.start != null && it.end == null }.takeIf { it >= 0 }
+
     /** Pauses after the break button was tapped at [now]: ends the open pause, or starts a new one. */
     fun togglePause(pauses: List<PausePair>, now: Long): List<PausePair> {
         val open = openPause(pauses)

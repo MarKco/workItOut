@@ -172,14 +172,16 @@ class HomeViewModel(
     }
 
     /**
-     * Times are picked without a date. For a session forgotten on an earlier day the exit and
-     * pause times belong to that day, not to today.
+     * Times are picked without a date. A new entry time stays on the day of the entry it corrects.
+     * For a session forgotten on an earlier day the exit and pause times belong to that day too.
      */
     private fun editBaseDate(type: ButtonType): LocalDate {
         val today = LocalDate.now(clock)
         val state = _uiState.value
         val enter = state.enterTime
-        if (type == ButtonType.Enter || enter == null || state.exitTime != null) return today
+        if (enter == null) return today
+        if (type == ButtonType.Enter) return Instant.ofEpochMilli(enter).atZone(clock.zone).toLocalDate()
+        if (state.exitTime != null) return today
         return if (WorkTimeCalculator.isStale(enter, clock.millis(), clock.zone)) {
             Instant.ofEpochMilli(enter).atZone(clock.zone).toLocalDate()
         } else {
@@ -197,23 +199,24 @@ class HomeViewModel(
         persistSession()
     }
 
-    /** Starts a new pause right now. */
+    /** Starts a new pause right now, using the empty one if the last was added but never started. */
     override fun startNewPause() {
         val state = _uiState.value
         if (state.enterTime == null) return showMessage(R.string.error_must_enter_before_pause)
         if (state.exitTime != null) return
-        update { it.copy(pauses = it.pauses + PausePair(start = clock.millis())) }
+        val running = SessionRules.runningPauseIndex(state.pauses)
+        if (running != null) return showMessage(R.string.error_pause_already_started, running + 1)
+        update { it.copy(pauses = SessionRules.togglePause(it.pauses, clock.millis())) }
         persistSession()
     }
 
     override fun startPause(index: Int) {
         val state = _uiState.value
         if (state.enterTime == null) return showMessage(R.string.error_must_enter_first_exclamation)
-        val pause = state.pauses.getOrNull(index) ?: return showMessage(R.string.error_pause_not_found_general)
-        // Started but not ended: most likely a double tap.
-        if (pause.start != null && pause.end == null) {
-            return showMessage(R.string.error_pause_already_started, index + 1)
-        }
+        if (index !in state.pauses.indices) return showMessage(R.string.error_pause_not_found_general)
+        // Started but not ended, this one (most likely a double tap) or another: only one break at a time.
+        val running = SessionRules.runningPauseIndex(state.pauses)
+        if (running != null) return showMessage(R.string.error_pause_already_started, running + 1)
         replacePause(index, PausePair(start = clock.millis(), end = null))
         persistSession()
     }
